@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Desk Cat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="fx"></div>
+
+  <div id="bar" class="hit">
+    <div id="grip" title="Drag to move the bar up or down (double-click to reset)"><span></span><span></span><span></span></div>
+    <div id="grass" class="zone" title="Grass: click to send her to lie down">
+      <span class="flower" style="left:12%">🌼</span><span class="flower" style="left:47%">🌸</span>
+      <span class="flower" style="left:78%">🌼</span><span class="zlabel">grass</span>
+    </div>
+    <div id="nip" class="zone" title="Catnip: click to give her some">
+      <span class="pot">🪴</span><span class="leaf l1">🌿</span><span class="leaf l2">🌿</span><span class="zlabel">catnip</span>
+    </div>
+    <div id="dock"></div>
+    <div id="clock"></div>
+    <button id="power" title="Switch the cat off">⏻</button>
+  </div>
+
+  <div id="catHit" class="hit" title="Click me for tasks"></div>
+  <div id="bubble" class="hidden"></div>
+
+  <div id="menu" class="hit hidden">
+    <div class="mhead">
+      <div class="mtitle">Meow! What should I do? 🐾</div>
+      <div class="msub">Open a group, tick as many as you like, I'll do them in order.</div>
+    </div>
+    <div id="mlist"></div>
+    <div class="mfoot">
+      <button id="selAll" class="ghost">All</button>
+      <button id="selNone" class="ghost">Clear</button>
+      <span class="grow"></span>
+      <button id="quit" class="ghost hidden" title="Send the cat home (quit)">Quit</button>
+      <button id="run" class="primary" disabled>Run ▶</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="three.global.js"></script>
+  <script src="tasks.js"></script>
+  <script src="cat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
