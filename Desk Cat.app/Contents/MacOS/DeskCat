@@ -1,0 +1,14 @@
+#!/bin/sh
+# Desk Cat launcher: runs the cat from its project folder (edit tasks there).
+DIR="$HOME/Desktop/desk-cat"
+if [ ! -f "$DIR/desk-cat.js" ]; then
+  /usr/bin/osascript -e 'display alert "Desk Cat" message "Can'"'"'t find ~/Desktop/desk-cat. Put the desk-cat folder back on your Desktop."'
+  exit 1
+fi
+/usr/bin/pkill -f "JavaScript $DIR/desk-cat.js" 2>/dev/null
+cd "$DIR"
+# run natively on Apple silicon (script apps can otherwise start under Rosetta)
+if [ "$(/usr/sbin/sysctl -n hw.optional.arm64 2>/dev/null)" = "1" ]; then
+  exec /usr/bin/arch -arm64 /usr/bin/osascript -l JavaScript "$DIR/desk-cat.js" >/tmp/desk-cat.log 2>&1
+fi
+exec /usr/bin/osascript -l JavaScript "$DIR/desk-cat.js" >/tmp/desk-cat.log 2>&1
